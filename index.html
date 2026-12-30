@@ -2,6 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Открытка</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ff8420;color:#1b120b;font:500 19px/1.5 system-ui,sans-serif}p{max-width:22em;padding:24px;text-align:center}</style></head>
 <body><p id="m">Открываем…</p><script>
+addEventListener('hashchange',()=>location.reload());
 (async()=>{const m=document.getElementById('m');
 try{const k=location.hash.slice(1).match(/^[\w-]{43}/);if(!k){m.textContent='Ссылка скопировалась не целиком. Попроси прислать её ещё раз, вместе с частью после знака #.';return}
 const raw=Uint8Array.from(atob(k[0].replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0));
